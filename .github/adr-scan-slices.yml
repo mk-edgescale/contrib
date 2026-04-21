@@ -1,0 +1,22 @@
+# Slice rotation for adr-debt-scan.yml — tuned to EdgescaleAI/contrib's layout.
+#
+# Each week, the scan picks one slice by ISO_week % N and reviews only its
+# paths. Full-repo coverage completes over N weeks.
+#
+# File counts as of setup (2026-04-21); drift over time.
+
+slices:
+  - name: terraform           # ~64 files — terraform examples (equinix, vultr, etc.)
+    paths:
+      - "examples/terraform/"
+  - name: omni                # ~25 files — Talos/omni infra patches
+    paths:
+      - "examples/omni/"
+  - name: pulumi              # ~24 files — Pulumi IaC (azure, gcp, equinix-metal)
+    paths:
+      - "examples/pulumi/"
+  - name: misc                # ~5 files — root + hack + .github
+    paths:
+      - "./"
+      - "hack/"
+      - ".github/"
